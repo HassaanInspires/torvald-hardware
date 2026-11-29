@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configure Torvald M1 — Direct From Stockholm</title>
+  <meta name="description" content="Configure your Torvald M1 studio monitor pair: choose finish, vibration-isolating stands, inputs, and optional Sub-Bass Core.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/torvald.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-grid">
+      <a href="index.html" class="brand-wordmark"><span class="copper-led"></span><span>TORVALD</span></a>
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="index.html">Monitors</a>
+        <a href="anechoic.html">Lab Tests &amp; Specs</a>
+        <a href="configure.html" class="is-active">Configure</a>
+        <a href="stockholm.html">Stockholm Studio</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="vat-toggle" data-vat-toggle aria-pressed="false">Excl. VAT</button>
+        <button type="button" class="bag-trigger" data-open-bag data-bag-count>Bag (0)</button>
+        <a href="configure.html" class="nav-cta">Configure M1</a>
+        <button type="button" class="mobile-menu-btn" data-mobile-menu aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div>
+      <nav class="mobile-drawer-links">
+        <a href="index.html">Monitors <span>01</span></a>
+        <a href="anechoic.html">Lab Tests &amp; Specs <span>02</span></a>
+        <a href="configure.html">Configure M1 <span>03</span></a>
+        <a href="stockholm.html">Stockholm Studio <span>04</span></a>
+      </nav>
+      <div style="margin-top:1.75rem; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:0.88rem; color:var(--ink-secondary);">EU Pricing Display</span>
+        <button type="button" class="vat-toggle" data-vat-toggle aria-pressed="false">Excl. VAT</button>
+      </div>
+    </div>
+    <div class="t-mono" style="color:var(--ink-secondary);">HAMMARBY KAJ 14 · STOCKHOLM</div>
+  </div>
+
+  <main>
+    <section class="stone-band" style="padding-top:2.5rem;">
+      <div class="container config-split">
+        <!-- Sticky 60% Hardware Plinth + Live Total -->
+        <div class="config-sticky-stage">
+          <img id="cfgImage" src="assets/images/m1-silver.jpg" alt="Configured Torvald M1 pair" width="1200" height="900">
+          <div class="finish-bar">
+            <span id="cfgCaption" style="font-weight:500; font-size:0.88rem;">Brushed Natural Aluminum · Rubber Desk Pads</span>
+            <div class="gallery-tabs" role="group" aria-label="View hardware angle">
+              <button type="button" class="gallery-tab is-active" data-cfg-view="assets/images/m1-silver.jpg">Front</button>
+              <button type="button" class="gallery-tab" data-cfg-view="assets/images/m1-macro-baffle.jpg">Detail</button>
+              <button type="button" class="gallery-tab" data-cfg-view="assets/images/m1-rear.jpg">Rear Amp</button>
+              <button type="button" class="gallery-tab" data-cfg-view="assets/images/sub-bass-core.jpg">Sub-Bass</button>
+            </div>
+          </div>
+          <div style="margin-top:1.25rem; display:flex; justify-content:space-between; align-items:baseline; padding-top:1rem; border-top:1px solid var(--datum);">
+            <span style="font-size:0.9rem; color:var(--ink-secondary);">Configured Total</span>
+            <span id="cfgStickyTotal" class="t-num" style="font-size:1.35rem; font-weight:600;">€4,800 (Excl. VAT)</span>
+          </div>
+        </div>
+
+        <!-- Open 40% Specification Rail -->
+        <div>
+          <span class="t-mono-label" style="color:var(--ink-secondary);">DIRECT FROM STOCKHOLM</span>
+          <h1 class="section-heading" style="margin-top:0.4rem; margin-bottom:1.25rem;">Build Your Setup</h1>
+
+          <!-- Step 1 -->
+          <div class="config-step">
+            <span class="t-mono-label" style="color:var(--ink-secondary);">01 · CABINET FINISH</span>
+            <div class="config-option-list" id="stepFinish">
+              <button type="button" class="config-option is-selected" data-val="Brushed Natural Aluminum" data-delta="0">
+                <span>Brushed Natural Aluminum</span>
+                <span class="t-mono">Included</span>
+              </button>
+              <button type="button" class="config-option" data-val="Bead-Blasted Titanium Grey" data-delta="280">
+                <span>Bead-Blasted Titanium Grey</span>
+                <span class="t-mono">+€280</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="config-step">
+            <span class="t-mono-label" style="color:var(--ink-secondary);">02 · MOUNTING &amp; VIBRATION-ISOLATING STANDS</span>
+            <div class="config-option-list" id="stepStands">
+              <button type="button" class="config-option is-selected" data-val="Rubber Desk Isolation Pads" data-delta="0">
+                <span>Rubber Desk Isolation Pads (stops desk rumble)</span>
+                <span class="t-mono">Included</span>
+              </button>
+              <button type="button" class="config-option" data-val="Torvald 92 cm Machined Steel Floor Stands" data-delta="640">
+                <span>Torvald 92 cm Machined Steel Floor Stands</span>
+                <span class="t-mono">+€640</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="config-step">
+            <span class="t-mono-label" style="color:var(--ink-secondary);">03 · STUDIO INPUTS &amp; ROOM-TUNING MIC</span>
+            <div class="config-option-list" id="stepInput">
+              <button type="button" class="config-option is-selected" data-val="Standard Studio Inputs (Balanced XLR + AES/EBU)" data-delta="0">
+                <span>Standard Studio Inputs (Balanced XLR + AES/EBU Digital)</span>
+                <span class="t-mono">Included</span>
+              </button>
+              <button type="button" class="config-option" data-val="Dante Network Audio + Room-Tuning Mic Kit" data-delta="420">
+                <span>Dante Network Audio (Ethernet) + Room-Tuning Mic Kit</span>
+                <span class="t-mono">+€420</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 4: Sub-Bass Core Companion -->
+          <div class="config-step">
+            <span class="t-mono-label" style="color:var(--ink-secondary);">04 · OPTIONAL SUBWOOFER (FOR ROOMS OVER 35 M²)</span>
+            <div class="config-option-list" id="stepSub">
+              <button type="button" class="config-option is-selected" data-val="No Subwoofer (M1 plays down to 28 Hz)" data-delta="0">
+                <span>No Subwoofer (M1 plays down to 28 Hz on its own)</span>
+                <span class="t-mono">€0</span>
+              </button>
+              <button type="button" class="config-option" data-val="Add Torvald Sub-Bass Core (16 Hz)" data-delta="1950">
+                <span>Add Torvald Sub-Bass Core (down to 16 Hz)</span>
+                <span class="t-mono">+€1,950</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- B2B VAT -->
+          <div class="config-step">
+            <label style="display:flex; align-items:center; gap:0.75rem; cursor:pointer; font-size:0.92rem; font-weight:500;">
+              <input type="checkbox" id="b2bToggle" style="width:18px; height:18px; accent-color:var(--copper);">
+              <span>Buying for a registered EU business? Pay 0% VAT with your VAT ID</span>
+            </label>
+            <div id="vatIdWrap" style="display:none; margin-top:0.85rem;">
+              <label for="euVatInput" class="t-mono-label" style="color:var(--ink-secondary);">EU VAT NUMBER</label>
+              <input type="text" id="euVatInput" class="underline-input" placeholder="e.g. DE123456789 / SE556123456701">
+            </div>
+          </div>
+
+          <!-- Summary & Actions -->
+          <div style="padding-top:1.5rem; border-top:1px solid var(--ink);">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.5rem;">
+              <span style="font-weight:500;">Configured Total</span>
+              <span id="cfgTotalDisplay" class="t-num" style="font-size:1.75rem; font-weight:600;">€4,800 (Excl. VAT)</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--ink-secondary); margin-bottom:1.5rem;">
+              Built to order in Stockholm — ships in 10 business days in hard flight cases. Includes our 5-year Stockholm workshop warranty, prepaid EU return pickup, and a 100% refund with €0 restocking fee during your 30-day studio trial.
+            </p>
+
+            <div style="display:flex; flex-direction:column; gap:0.85rem;">
+              <button type="button" id="cfgAddBtn" class="btn-primary-dark" style="width:100%; justify-content:center;">
+                <span class="copper-led"></span>
+                <span>Add Configured Setup to Bag</span>
+              </button>
+              <button type="button" id="proFormaBtn" class="link-text-action" style="align-self:flex-start;">
+                Download Studio Quote / Spec Sheet →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="amp-footer">
+    <div class="container">
+      <div class="footer-top-datum">
+        <span style="font-size:1.5rem; font-weight:600; letter-spacing:0.12em;">TORVALD</span>
+        <span class="t-mono" style="color:var(--ink-plate-muted);">MODEL: M1-ACT-04 | HAND-BUILT IN STOCKHOLM</span>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Stockholm Lab</h4>
+          <p>Hammarby Kaj 14</p>
+          <p>120 30 Stockholm, Sweden</p>
+          <p class="t-mono" style="margin-top:0.5rem;">VAT: SE556890123401</p>
+          <p style="margin-top:0.5rem;">lab@torvaldaudio.se</p>
+          <p style="font-size:0.82rem; color:var(--ink-plate-muted); margin-top:0.35rem;">Mon–Fri · 09:00–18:00 CET</p>
+        </div>
+        <div class="footer-col">
+          <h4>Systems</h4>
+          <a href="index.html">Torvald M1 Monitor</a>
+          <a href="configure.html">Configure Your Pair</a>
+          <a href="configure.html">Sub-Bass Core (+€1,950)</a>
+          <a href="configure.html">92 cm Steel Floor Stands</a>
+        </div>
+        <div class="footer-col">
+          <h4>Guarantee &amp; Specs</h4>
+          <a href="anechoic.html">Lab Tests &amp; Sound Curves</a>
+          <a href="anechoic.html">Rear Inputs &amp; Dimensions</a>
+          <a href="index.html#faqList">30-Day Prepaid EU Trial</a>
+          <a href="index.html#faqList">5-Year Stockholm Warranty</a>
+        </div>
+        <div class="footer-col">
+          <h4>Product &amp; Studio Updates</h4>
+          <p style="font-size:0.84rem; color:var(--ink-plate-muted); margin-bottom:0.75rem;">Firmware updates and Stockholm listening-room dates.</p>
+          <form id="footerDispatchForm" style="display:flex; gap:0.5rem; align-items:center;">
+            <input type="email" id="footerEmailInput" class="underline-input" placeholder="studio@domain.com" style="color:var(--ink-light); border-bottom-color:#5A5955;" aria-label="Email for updates">
+            <button type="submit" style="color:var(--copper); font-weight:600; padding:0.5rem;" aria-label="Subscribe">→</button>
+          </form>
+          <p id="footerEmailStatus" class="t-mono" style="display:none; margin-top:0.5rem; color:var(--copper);"></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 TORVALD AUDIO AB · ALL RIGHTS RESERVED</span>
+        <span class="t-mono" data-footer-vat>EUR · EXCL. VAT</span>
+        <span class="t-mono">CE / ROHS · AUTO 115V / 230V</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-buy-bar">
+    <div>
+      <div id="mobCfgTotal" class="t-num" style="font-weight:600; font-size:0.95rem;">€4,800 (Excl. VAT)</div>
+      <div style="font-size:0.74rem; color:var(--ink-plate-muted);">Ships in 10 business days</div>
+    </div>
+    <button type="button" id="mobAddBtn" class="mobile-buy-btn">Add to Bag</button>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <aside class="side-drawer" id="bagDrawer" aria-label="Your Bag">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:1rem; border-bottom:1px solid var(--datum);">
+        <span style="font-weight:600;">Your Bag</span>
+        <button type="button" data-close-drawer>Close ✕</button>
+      </div>
+      <div id="bagItemsList"></div>
+    </div>
+    <div style="border-top:1px solid var(--datum); padding-top:1.25rem;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:1rem; font-weight:600;">
+        <span>Total</span>
+        <span id="bagTotalDisplay" class="t-num">€0</span>
+      </div>
+      <form id="bagCheckoutForm" style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1rem;">
+        <input type="text" id="bagBuyerName" class="underline-input" placeholder="Your Name / Studio Name" required>
+        <input type="email" id="bagBuyerEmail" class="underline-input" placeholder="Email for Build Sheet & Invoice" required>
+        <input type="text" id="bagBuyerCountry" class="underline-input" placeholder="Shipping City & Country" required>
+        <select id="bagPaymentMethod" class="underline-input" aria-label="Payment method">
+          <option value="Pro-Forma Studio Invoice (Bank Wire)">Pro-Forma Studio Invoice (Bank Wire)</option>
+          <option value="Card / Apple Pay">Card / Apple Pay</option>
+        </select>
+        <button type="submit" class="btn-primary-dark" style="width:100%; justify-content:center; margin-top:0.5rem;">Place Studio Order →</button>
+      </form>
+      <p id="bagCheckoutStatus" style="display:none; font-size:0.85rem;"></p>
+    </div>
+  </aside>
+
+  <aside class="side-drawer" id="proFormaDrawer" aria-label="Studio Quote & Spec Sheet">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:1rem; border-bottom:1px solid var(--datum);">
+        <span style="font-weight:600;">Studio Quote &amp; Spec Sheet</span>
+        <button type="button" data-close-drawer>Close ✕</button>
+      </div>
+      <div id="proFormaBody" style="margin-top:1.5rem; font-size:0.9rem; line-height:1.7;"></div>
+    </div>
+    <div style="border-top:1px solid var(--datum); padding-top:1.25rem; display:flex; gap:0.75rem;">
+      <button type="button" id="copyProFormaBtn" class="btn-primary-dark" style="flex:1; justify-content:center;">Copy Quote</button>
+      <button type="button" onclick="window.print()" class="link-text-action" style="padding:0.75rem;">Print PDF</button>
+    </div>
+  </aside>
+
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/torvald-app.js"></script>
+  <script>
+    (function () {
+      const BASE = 4800;
+      let finish = { val: "Brushed Natural Aluminum", delta: 0 };
+      let stands = { val: "Rubber Desk Isolation Pads", delta: 0 };
+      let input = { val: "Standard Studio Inputs (Balanced XLR + AES/EBU)", delta: 0 };
+      let sub = { val: "No Subwoofer", delta: 0 };
+
+      function calcExcl() {
+        return BASE + finish.delta + stands.delta + input.delta + sub.delta;
+      }
+
+      function setStageView(src) {
+        document.getElementById("cfgImage").src = src;
+        document.querySelectorAll("[data-cfg-view]").forEach((b) => {
+          b.classList.toggle("is-active", b.getAttribute("data-cfg-view") === src);
+        });
+      }
+
+      function renderConfig() {
+        const excl = calcExcl();
+        const b2b = document.getElementById("b2bToggle").checked;
+        const txt = b2b
+          ? `€${excl.toLocaleString("en-US")} (0% EU Business VAT)`
+          : `${window.TorvaldStore.formatEur(excl)} (${window.TorvaldStore.vatLabel()})`;
+        document.getElementById("cfgTotalDisplay").textContent = txt;
+        document.getElementById("cfgStickyTotal").textContent = txt;
+        document.getElementById("mobCfgTotal").textContent = txt;
+        document.getElementById("cfgCaption").textContent = `${finish.val} · ${stands.val}${sub.delta ? " · + Sub-Bass Core" : ""}`;
+      }
+
+      window.onTorvaldVatChange = renderConfig;
+
+      // View angle switcher on sticky stage
+      document.querySelectorAll("[data-cfg-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setStageView(btn.getAttribute("data-cfg-view"));
+        });
+      });
+
+      function bindStep(containerId, setter) {
+        document.querySelectorAll(`#${containerId} .config-option`).forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(`#${containerId} .config-option`).forEach((b) => b.classList.remove("is-selected"));
+            btn.classList.add("is-selected");
+            setter(btn);
+            renderConfig();
+          });
+        });
+      }
+
+      bindStep("stepFinish", (b) => {
+        finish = { val: b.getAttribute("data-val"), delta: Number(b.getAttribute("data-delta")) };
+        const detailBtn = document.querySelectorAll("[data-cfg-view]")[1];
+        if (finish.delta > 0) {
+          detailBtn.setAttribute("data-cfg-view", "assets/images/m1-macro-dark.jpg");
+          setStageView("assets/images/m1-macro-dark.jpg");
+        } else {
+          detailBtn.setAttribute("data-cfg-view", "assets/images/m1-macro-baffle.jpg");
+          setStageView("assets/images/m1-silver.jpg");
+        }
+      });
+      bindStep("stepStands", (b) => { stands = { val: b.getAttribute("data-val"), delta: Number(b.getAttribute("data-delta")) }; });
+      bindStep("stepInput", (b) => { input = { val: b.getAttribute("data-val"), delta: Number(b.getAttribute("data-delta")) }; });
+      bindStep("stepSub", (b) => {
+        sub = { val: b.getAttribute("data-val"), delta: Number(b.getAttribute("data-delta")) };
+        if (sub.delta > 0) {
+          setStageView("assets/images/sub-bass-core.jpg");
+        } else {
+          setStageView(finish.delta > 0 ? "assets/images/m1-macro-dark.jpg" : "assets/images/m1-silver.jpg");
+        }
+      });
+
+      document.getElementById("b2bToggle").addEventListener("change", (e) => {
+        document.getElementById("vatIdWrap").style.display = e.target.checked ? "block" : "none";
+        renderConfig();
+      });
+
+      function addConfigured() {
+        window.TorvaldStore.addItem({
+          finish: finish.val,
+          stands: stands.val,
+          input: `${input.val}${sub.delta ? " + Sub-Bass Core" : ""}`,
+          priceExcl: calcExcl(),
+          vatExempt: document.getElementById("b2bToggle").checked,
+          vatId: document.getElementById("euVatInput").value.trim()
+        });
+      }
+
+      document.getElementById("cfgAddBtn").addEventListener("click", addConfigured);
+      document.getElementById("mobAddBtn").addEventListener("click", addConfigured);
+
+      document.getElementById("proFormaBtn").addEventListener("click", () => {
+        const excl = calcExcl();
+        const vatId = document.getElementById("euVatInput").value.trim() || "Pending Studio VAT ID";
+        document.getElementById("proFormaBody").innerHTML = `
+          <div class="t-mono-label" style="color:var(--ink-secondary); margin-bottom:1rem;">STUDIO QUOTE // TORVALD AUDIO AB</div>
+          <p><strong>System:</strong> Torvald M1 Self-Powered Monitor Pair</p>
+          <p><strong>Finish:</strong> ${finish.val}</p>
+          <p><strong>Stands:</strong> ${stands.val}</p>
+          <p><strong>Inputs &amp; Calibration:</strong> ${input.val}</p>
+          <p><strong>Subwoofer:</strong> ${sub.val}</p>
+          <p><strong>Net Total (Excl. VAT):</strong> €${excl.toLocaleString("en-US")}</p>
+          <p><strong>Incl. 25% Swedish VAT:</strong> €${Math.round(excl * 1.25).toLocaleString("en-US")}</p>
+          <p><strong>EU Business VAT ID:</strong> ${vatId}</p>
+          <p style="margin-top:1rem; color:var(--ink-secondary);">Includes custom aluminum flight cases, 30-day prepaid EU trial, and 5-year Stockholm warranty.</p>
+        `;
+        window.openTorvaldDrawer("proFormaDrawer");
+      });
+
+      document.getElementById("copyProFormaBtn").addEventListener("click", () => {
+        navigator.clipboard?.writeText(document.getElementById("proFormaBody").innerText);
+        document.getElementById("copyProFormaBtn").textContent = "Copied ✓";
+      });
+
+      renderConfig();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,825 @@
+/* ==========================================================================
+   TORVALD AUDIO — WARM DAYLIGHT STONE + ANODIZED CHARCOAL PLATES
+   Zero bordered cards. 1px datum rules only. WCAG AA+ verified.
+   ========================================================================== */
+
+:root {
+  --bg-stone: #F4F3EF;
+  --bg-limestone: #EAE8E2;
+  --bg-plate: #0D0D0E;
+  --ink: #0D0D0E;
+  --ink-secondary: #4D4C48;
+  --ink-light: #F4F3EF;
+  --ink-plate-muted: #9A9A94;
+  --datum: #D5D3CC;
+  --datum-dark: #2A2A2E;
+  --copper: #E07A22;
+  --copper-ink: #0D0D0E;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --max-w: 1440px;
+  --gutter: clamp(1.25rem, 3.33vw, 3rem);
+  --ease-detent: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  background-color: var(--bg-stone);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   SINGLE 64PX FLUSH HEADER (ZERO CRAMPING)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 400;
+  height: 64px;
+  background-color: rgba(244, 243, 239, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--datum);
+  display: flex;
+  align-items: center;
+}
+
+.header-grid {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.copper-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--copper);
+  display: inline-block;
+}
+
+.primary-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+.primary-nav a {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  padding-block: 6px;
+  position: relative;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.primary-nav a:hover,
+.primary-nav a.is-active {
+  color: var(--ink);
+}
+
+.primary-nav a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background-color: var(--copper);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.vat-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  padding: 0.38rem 0.65rem;
+  border-bottom: 1px solid var(--datum);
+  white-space: nowrap;
+}
+
+.vat-toggle:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+.bag-trigger {
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.nav-cta {
+  background-color: var(--ink);
+  color: var(--ink-light);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.55rem 1rem;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: background-color 180ms ease;
+}
+
+.nav-cta:hover { background-color: var(--copper); color: var(--copper-ink); }
+
+.mobile-menu-btn {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+@media (max-width: 980px) {
+  .primary-nav,
+  .header-actions .vat-toggle,
+  .header-actions .nav-cta {
+    display: none;
+  }
+  .header-grid {
+    grid-template-columns: auto 1fr;
+  }
+  .header-actions {
+    justify-self: end;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+/* Full-Height Mobile Drawer */
+.mobile-drawer {
+  position: fixed;
+  inset: 64px 0 0 0;
+  background-color: var(--bg-stone);
+  z-index: 390;
+  padding: 2rem var(--gutter) 6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translateX(100%);
+  transition: transform 360ms var(--ease-detent);
+}
+
+.mobile-drawer.is-open { transform: translateX(0); }
+
+.mobile-drawer-links {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--datum);
+}
+
+.mobile-drawer-links a {
+  font-size: 1.5rem;
+  font-weight: 500;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--datum);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+}
+
+/* ==========================================================================
+   5-SECOND HERO (12-COLUMN ASYMMETRIC SPLIT, ZERO BORDERED CARDS)
+   ========================================================================== */
+.hero-band {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--datum);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.hero-title {
+  font-size: clamp(2.85rem, 2.2rem + 2.8vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--ink-secondary);
+  margin-top: 0.5rem;
+  font-weight: 400;
+}
+
+.hero-datum {
+  margin-block: 1.75rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--datum);
+  border-bottom: 1px solid var(--datum);
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-datum-val {
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.hero-price-block {
+  margin-bottom: 1.75rem;
+}
+
+.hero-price {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.hero-price-meta {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  margin-top: 0.25rem;
+}
+
+.hero-cta-pair {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.btn-primary-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background-color: var(--ink);
+  color: var(--ink-light);
+  padding: 0.95rem 1.5rem;
+  border-radius: 2px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  min-height: 48px;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.btn-primary-dark:hover {
+  background-color: var(--copper);
+  color: var(--copper-ink);
+}
+
+.link-text-action {
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--ink);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.link-text-action:hover {
+  color: var(--copper);
+  border-bottom-color: var(--copper);
+}
+
+.hero-media-stage {
+  position: relative;
+}
+
+.hero-media-stage img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.finish-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--datum);
+  margin-top: 0.85rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.swatch-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(13, 13, 14, 0.25);
+  transition: outline-offset 150ms ease;
+}
+
+.swatch-dot.is-active {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .hero-band { padding-block: 1.5rem 2.25rem; }
+  .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero-media-stage { order: -1; }
+  .hero-media-stage img { aspect-ratio: 16 / 11; }
+  .hero-title { font-size: 2.5rem; }
+  .hero-datum { margin-block: 1.15rem; padding-block: 0.85rem; }
+}
+
+/* ==========================================================================
+   EDITORIAL BANDS & HAIRLINE TABLES (ZERO BOXES)
+   ========================================================================== */
+.stone-band {
+  padding-block: clamp(4rem, 7.5vw, 7rem);
+  border-bottom: 1px solid var(--datum);
+}
+
+.limestone-band {
+  background-color: var(--bg-limestone);
+  padding-block: clamp(4rem, 7.5vw, 7rem);
+  border-bottom: 1px solid var(--datum);
+}
+
+.plate-band {
+  background-color: var(--bg-plate);
+  color: var(--ink-light);
+  padding-block: clamp(4rem, 7.5vw, 7rem);
+  border-bottom: 1px solid var(--datum-dark);
+}
+
+.section-heading {
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.split-editorial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .split-editorial { grid-template-columns: 1fr; }
+}
+
+/* Room Comparison & Baymard Spec Table */
+.mode-tabs {
+  display: inline-flex;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--datum);
+  margin-bottom: 2rem;
+}
+
+.mode-tab {
+  padding-bottom: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  position: relative;
+}
+
+.mode-tab.is-active {
+  color: var(--ink);
+}
+
+.mode-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background-color: var(--copper);
+}
+
+.spec-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--datum);
+}
+
+.spec-ledger th,
+.spec-ledger td {
+  text-align: left;
+  padding: 1.05rem 1rem 1.05rem 0;
+  border-bottom: 1px solid var(--datum);
+  font-size: 0.94rem;
+}
+
+.spec-ledger tbody tr:nth-child(even) {
+  background-color: rgba(13, 13, 14, 0.025);
+}
+
+.spec-ledger th {
+  font-weight: 500;
+  color: var(--ink-secondary);
+  width: 34%;
+}
+
+/* ==========================================================================
+   ANECHOIC TELEMETRY BENCH (#0D0D0E FLUSH PLATE)
+   ========================================================================== */
+.bench-tabs {
+  display: flex;
+  gap: 1.75rem;
+  border-bottom: 1px solid var(--datum-dark);
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.bench-tab {
+  padding-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-plate-muted);
+  position: relative;
+}
+
+.bench-tab.is-active { color: var(--ink-light); }
+.bench-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background-color: var(--copper);
+}
+
+.chart-wrap {
+  position: relative;
+  width: 100%;
+  padding-block: 1rem;
+}
+
+.chart-readout {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   ENGINEER PROOF & 3-PILLAR GUARANTEE (NO BOXES, HAIRLINE DIVIDERS)
+   ========================================================================== */
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  border-top: 1px solid var(--datum);
+  padding-top: 2.5rem;
+}
+
+.proof-col {
+  border-left: 1px solid var(--datum);
+  padding-left: 1.5rem;
+}
+
+.proof-col:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.proof-quote {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 900px) {
+  .proof-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .proof-col { border-left: none; padding-left: 0; border-top: 1px solid var(--datum); padding-top: 1.5rem; }
+  .proof-col:first-child { border-top: none; padding-top: 0; }
+}
+
+/* ==========================================================================
+   3-STEP CONFIGURATOR (60/40 STICKY SPLIT, NO BOXES)
+   ========================================================================== */
+.config-split {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.config-sticky-stage {
+  position: sticky;
+  top: 88px;
+}
+
+.config-step {
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--datum);
+}
+
+.config-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.config-option {
+  width: 100%;
+  text-align: left;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--datum);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  color: var(--ink-secondary);
+  transition: color 160ms ease, padding-left 200ms var(--ease-detent);
+}
+
+.config-option:hover { color: var(--ink); padding-left: 0.4rem; }
+.config-option.is-selected {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 2px solid var(--copper);
+}
+
+@media (max-width: 960px) {
+  .config-split { grid-template-columns: 1fr; }
+  .config-sticky-stage { position: static; }
+}
+
+/* ==========================================================================
+   STICKY MOBILE BOTTOM PURCHASE BAR (390PX)
+   ========================================================================== */
+.mobile-buy-bar {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  body { padding-bottom: 84px; }
+  .mobile-buy-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 380;
+    height: 72px;
+    background-color: var(--bg-plate);
+    color: var(--ink-light);
+    border-top: 1px solid var(--datum-dark);
+    padding-inline: var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .mobile-buy-btn {
+    background-color: var(--copper);
+    color: var(--copper-ink);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 2px;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   DRAWERS & MODALS (BAG, AUDITION, PRO-FORMA SPEC SHEET)
+   ========================================================================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 13, 14, 0.55);
+  z-index: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+.side-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: min(460px, 100vw);
+  background-color: var(--bg-stone);
+  color: var(--ink);
+  border-left: 1px solid var(--datum);
+  z-index: 710;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translateX(100%);
+  transition: transform 340ms var(--ease-detent);
+  overflow-y: auto;
+}
+
+.side-drawer.is-open { transform: translateX(0); }
+
+.underline-input {
+  width: 100%;
+  padding: 0.7rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--datum);
+  font: inherit;
+  color: inherit;
+}
+
+.underline-input:focus { outline: none; border-bottom-color: var(--copper); }
+
+/* Gallery Angle Switcher */
+.gallery-tabs {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.gallery-tab {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+}
+
+.gallery-tab.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--copper);
+}
+
+/* What's in the Box Checklist */
+.checklist-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--datum);
+  font-size: 0.94rem;
+}
+
+/* Plain-English FAQ Accordion */
+.faq-list {
+  border-top: 1px solid var(--datum);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--datum);
+}
+
+.faq-q {
+  width: 100%;
+  text-align: left;
+  padding-block: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.faq-a {
+  padding-bottom: 1.25rem;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  max-width: 68ch;
+  display: none;
+}
+
+.faq-item.is-open .faq-a {
+  display: block;
+}
+
+/* ==========================================================================
+   INDUSTRIAL AMPLIFIER-BACKPLATE FOOTER (#0D0D0E)
+   ========================================================================== */
+.amp-footer {
+  background-color: var(--bg-plate);
+  color: var(--ink-light);
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-bottom: 2.5rem;
+}
+
+.footer-top-datum {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--datum-dark);
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr 0.95fr 1.35fr;
+  gap: 2.5rem;
+  padding-block: 3rem;
+  border-bottom: 1px solid var(--datum-dark);
+  align-items: start;
+}
+
+.footer-col h4 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-plate-muted);
+  margin-bottom: 1rem;
+}
+
+.footer-col a,
+.footer-col p {
+  display: block;
+  font-size: 0.9rem;
+  color: rgba(244, 243, 239, 0.85);
+  margin-bottom: 0.5rem;
+}
+
+.footer-col a:hover { color: var(--copper); }
+
+.footer-bottom {
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: var(--ink-plate-muted);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 900px) {
+  .footer-cols { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .footer-cols { grid-template-columns: 1fr; }
+}
